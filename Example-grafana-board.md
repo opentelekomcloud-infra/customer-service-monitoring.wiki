@@ -39,6 +39,8 @@
         "alignAsTable": true,
         "avg": true,
         "current": false,
+        "hideEmpty": false,
+        "hideZero": false,
         "max": true,
         "min": true,
         "rightSide": true,
@@ -174,7 +176,7 @@
           "fill": true,
           "line": true,
           "op": "gt",
-          "value": 1000,
+          "value": 500,
           "yaxis": "left"
         }
       ],
@@ -246,7 +248,7 @@
               },
               {
                 "color": "#EAB839",
-                "value": 200
+                "value": 100
               },
               {
                 "color": "red",
@@ -468,7 +470,7 @@
           "fill": true,
           "line": true,
           "op": "gt",
-          "value": 1000,
+          "value": 500,
           "yaxis": "left"
         }
       ],
@@ -540,7 +542,7 @@
               },
               {
                 "color": "#EAB839",
-                "value": 200
+                "value": 100
               },
               {
                 "color": "red",
@@ -754,7 +756,7 @@
           "fill": true,
           "line": true,
           "op": "gt",
-          "value": 100,
+          "value": 10,
           "yaxis": "left"
         },
         {
@@ -762,7 +764,7 @@
           "fill": true,
           "line": true,
           "op": "gt",
-          "value": 1000,
+          "value": 30,
           "yaxis": "left"
         }
       ],
@@ -786,10 +788,11 @@
       },
       "yaxes": [
         {
+          "decimals": null,
           "format": "ms",
           "label": null,
           "logBase": 2,
-          "max": null,
+          "max": "50",
           "min": null,
           "show": true
         },
@@ -825,7 +828,7 @@
           ],
           "defaults": {
             "mappings": [],
-            "max": 1000,
+            "max": 64,
             "min": 0,
             "thresholds": [
               {
@@ -834,11 +837,11 @@
               },
               {
                 "color": "#EAB839",
-                "value": 200
+                "value": 10
               },
               {
                 "color": "red",
-                "value": 500
+                "value": 30
               }
             ],
             "unit": "ms"
@@ -930,6 +933,6 @@
   "timezone": "",
   "title": "LB_LOAD",
   "uid": "DLw74BtWz",
-  "version": 22
+  "version": 31
 }
 ```
