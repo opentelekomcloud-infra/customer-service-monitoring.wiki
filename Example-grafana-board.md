@@ -462,7 +462,7 @@
           "fill": true,
           "line": true,
           "op": "gt",
-          "value": 100,
+          "value": 120,
           "yaxis": "left"
         },
         {
@@ -470,7 +470,7 @@
           "fill": true,
           "line": true,
           "op": "gt",
-          "value": 500,
+          "value": 600,
           "yaxis": "left"
         }
       ],
@@ -542,11 +542,11 @@
               },
               {
                 "color": "#EAB839",
-                "value": 100
+                "value": 120
               },
               {
                 "color": "red",
-                "value": 500
+                "value": 600
               }
             ],
             "unit": "ms"
@@ -933,6 +933,6 @@
   "timezone": "",
   "title": "LB_LOAD",
   "uid": "DLw74BtWz",
-  "version": 31
+  "version": 32
 }
 ```
