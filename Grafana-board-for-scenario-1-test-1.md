@@ -1,3 +1,4 @@
+Example snapshot: https://csm.outcatcher.com/grafana/dashboard/snapshot/1GpYB25sQaJcKVPuZ0j2rNcrT6zmfZb5
 ```json
 {
   "annotations": {
@@ -25,13 +26,148 @@
       "dashLength": 10,
       "dashes": false,
       "datasource": "InfluxDB",
+      "fill": 6,
+      "fillGradient": 8,
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 12,
+      "interval": "1s",
+      "legend": {
+        "alignAsTable": true,
+        "avg": true,
+        "current": false,
+        "max": true,
+        "min": true,
+        "rightSide": true,
+        "show": true,
+        "total": false,
+        "values": true
+      },
+      "lines": true,
+      "linewidth": 2,
+      "nullPointMode": "null",
+      "options": {
+        "dataLinks": []
+      },
+      "percentage": false,
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "$tag_server / $tag_client",
+          "groupBy": [
+            {
+              "params": [
+                "10s"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "server"
+              ],
+              "type": "tag"
+            },
+            {
+              "params": [
+                "client"
+              ],
+              "type": "tag"
+            },
+            {
+              "params": [
+                "previous"
+              ],
+              "type": "fill"
+            }
+          ],
+          "measurement": "lb_timing",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "refId": "A",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "elapsed"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "max"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Load balancer time distribution (overall)",
+      "tooltip": {
+        "shared": true,
+        "sort": 2,
+        "value_type": "cumulative"
+      },
+      "transparent": true,
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "decimals": 0,
+          "format": "ms",
+          "label": null,
+          "logBase": 2,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1024,
+          "max": null,
+          "min": null,
+          "show": false
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": 12
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "InfluxDB",
       "fill": 3,
       "fillGradient": 5,
       "gridPos": {
         "h": 8,
         "w": 18,
         "x": 0,
-        "y": 0
+        "y": 8
       },
       "id": 2,
       "interval": "1s",
@@ -64,7 +200,7 @@
       "steppedLine": false,
       "targets": [
         {
-          "alias": "node1",
+          "alias": "$tag_server",
           "groupBy": [
             {
               "params": [
@@ -74,15 +210,22 @@
             },
             {
               "params": [
+                "server"
+              ],
+              "type": "tag"
+            },
+            {
+              "params": [
                 "previous"
               ],
               "type": "fill"
             }
           ],
+          "hide": false,
           "measurement": "lb_timing",
           "orderByTime": "ASC",
           "policy": "default",
-          "refId": "A",
+          "refId": "C",
           "resultFormat": "time_series",
           "select": [
             [
@@ -100,64 +243,9 @@
           ],
           "tags": [
             {
-              "key": "server",
-              "operator": "=",
-              "value": "basic-1"
-            },
-            {
-              "condition": "AND",
               "key": "client",
               "operator": "=",
-              "value": "manka"
-            }
-          ]
-        },
-        {
-          "alias": "node0",
-          "groupBy": [
-            {
-              "params": [
-                "1s"
-              ],
-              "type": "time"
-            },
-            {
-              "params": [
-                "previous"
-              ],
-              "type": "fill"
-            }
-          ],
-          "measurement": "lb_timing",
-          "orderByTime": "ASC",
-          "policy": "default",
-          "refId": "B",
-          "resultFormat": "time_series",
-          "select": [
-            [
-              {
-                "params": [
-                  "elapsed"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "median"
-              }
-            ]
-          ],
-          "tags": [
-            {
-              "key": "server",
-              "operator": "=",
-              "value": "basic-0"
-            },
-            {
-              "condition": "AND",
-              "key": "client",
-              "operator": "=",
-              "value": "manka"
+              "value": "40.113.8.30"
             }
           ]
         }
@@ -228,7 +316,7 @@
         "h": 8,
         "w": 5,
         "x": 18,
-        "y": 0
+        "y": 8
       },
       "id": 9,
       "links": [],
@@ -304,7 +392,7 @@
             {
               "key": "client",
               "operator": "=",
-              "value": "manka"
+              "value": "40.113.8.30"
             }
           ]
         }
@@ -327,7 +415,7 @@
         "h": 8,
         "w": 18,
         "x": 0,
-        "y": 8
+        "y": 16
       },
       "id": 6,
       "interval": "1s",
@@ -358,13 +446,19 @@
       "steppedLine": false,
       "targets": [
         {
-          "alias": "node1",
+          "alias": "$tag_server",
           "groupBy": [
             {
               "params": [
                 "1s"
               ],
               "type": "time"
+            },
+            {
+              "params": [
+                "server"
+              ],
+              "type": "tag"
             },
             {
               "params": [
@@ -394,64 +488,9 @@
           ],
           "tags": [
             {
-              "key": "server",
-              "operator": "=",
-              "value": "basic-1"
-            },
-            {
-              "condition": "AND",
               "key": "client",
               "operator": "=",
-              "value": "ip-172-31-42-110"
-            }
-          ]
-        },
-        {
-          "alias": "node0",
-          "groupBy": [
-            {
-              "params": [
-                "1s"
-              ],
-              "type": "time"
-            },
-            {
-              "params": [
-                "previous"
-              ],
-              "type": "fill"
-            }
-          ],
-          "measurement": "lb_timing",
-          "orderByTime": "ASC",
-          "policy": "default",
-          "refId": "B",
-          "resultFormat": "time_series",
-          "select": [
-            [
-              {
-                "params": [
-                  "elapsed"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "median"
-              }
-            ]
-          ],
-          "tags": [
-            {
-              "key": "server",
-              "operator": "=",
-              "value": "basic-0"
-            },
-            {
-              "condition": "AND",
-              "key": "client",
-              "operator": "=",
-              "value": "ip-172-31-42-110"
+              "value": "34.245.34.71"
             }
           ]
         }
@@ -522,7 +561,7 @@
         "h": 8,
         "w": 5,
         "x": 18,
-        "y": 8
+        "y": 16
       },
       "id": 10,
       "links": [],
@@ -598,7 +637,7 @@
             {
               "key": "client",
               "operator": "=",
-              "value": "ip-172-31-42-110"
+              "value": "34.245.34.71"
             }
           ]
         }
@@ -621,7 +660,7 @@
         "h": 8,
         "w": 18,
         "x": 0,
-        "y": 16
+        "y": 24
       },
       "id": 7,
       "interval": "1s",
@@ -652,13 +691,19 @@
       "steppedLine": false,
       "targets": [
         {
-          "alias": "node1",
+          "alias": "$tag_server",
           "groupBy": [
             {
               "params": [
                 "1s"
               ],
               "type": "time"
+            },
+            {
+              "params": [
+                "server"
+              ],
+              "type": "tag"
             },
             {
               "params": [
@@ -688,61 +733,6 @@
           ],
           "tags": [
             {
-              "key": "server",
-              "operator": "=",
-              "value": "basic-1"
-            },
-            {
-              "condition": "AND",
-              "key": "client",
-              "operator": "=",
-              "value": "80.158.48.21"
-            }
-          ]
-        },
-        {
-          "alias": "node0",
-          "groupBy": [
-            {
-              "params": [
-                "1s"
-              ],
-              "type": "time"
-            },
-            {
-              "params": [
-                "previous"
-              ],
-              "type": "fill"
-            }
-          ],
-          "measurement": "lb_timing",
-          "orderByTime": "ASC",
-          "policy": "default",
-          "refId": "B",
-          "resultFormat": "time_series",
-          "select": [
-            [
-              {
-                "params": [
-                  "elapsed"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "median"
-              }
-            ]
-          ],
-          "tags": [
-            {
-              "key": "server",
-              "operator": "=",
-              "value": "basic-0"
-            },
-            {
-              "condition": "AND",
               "key": "client",
               "operator": "=",
               "value": "80.158.48.21"
@@ -764,7 +754,7 @@
           "fill": true,
           "line": true,
           "op": "gt",
-          "value": 30,
+          "value": 500,
           "yaxis": "left"
         }
       ],
@@ -788,11 +778,11 @@
       },
       "yaxes": [
         {
-          "decimals": null,
+          "decimals": 0,
           "format": "ms",
           "label": null,
           "logBase": 2,
-          "max": "50",
+          "max": null,
           "min": null,
           "show": true
         },
@@ -817,7 +807,7 @@
         "h": 8,
         "w": 5,
         "x": 18,
-        "y": 16
+        "y": 24
       },
       "id": 11,
       "links": [],
@@ -905,7 +895,7 @@
       "type": "gauge"
     }
   ],
-  "refresh": "5s",
+  "refresh": false,
   "schemaVersion": 19,
   "style": "dark",
   "tags": [],
@@ -933,6 +923,6 @@
   "timezone": "",
   "title": "LB_LOAD",
   "uid": "DLw74BtWz",
-  "version": 32
+  "version": 50
 }
 ```
